@@ -1,1 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MERN E-Commerce Store — From Zero to Rebuild</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a23; --panel2:#1d2130; --text:#e7e9ee; --muted:#9aa3b2;
+    --accent:#7c9cff; --accent2:#4fd1c5; --warn:#ffb454; --code-bg:#0b0d13; --border:#2a2f3d;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:40px 24px 120px;}
+  header.hero{
+    text-align:center; padding:56px 20px; border-bottom:1px solid var(--border);
+    margin-bottom:40px;
+  }
+  header.hero h1{font-size:2.1rem; margin:0 0 10px;}
+  header.hero p{color:var(--muted); max-width:640px; margin:0 auto; font-size:1.05rem;}
+  nav.toc{
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    padding:20px 24px; margin-bottom:40px;
+  }
+  nav.toc h2{margin-top:0; font-size:1rem; text-transform:uppercase; letter-spacing:.06em; color:var(--accent2);}
+  nav.toc ol{margin:0; padding-left:22px; columns:2; column-gap:32px;}
+  nav.toc a{color:var(--text); text-decoration:none; font-size:.93rem;}
+  nav.toc a:hover{color:var(--accent);}
+  .module{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:32px 32px 8px; margin-bottom:36px; scroll-margin-top:20px;
+  }
+  .module h2{
+    font-size:1.4rem; margin-top:0; color:var(--accent);
+    border-bottom:2px solid var(--border); padding-bottom:12px;
+  }
+  .module h3{
+    font-size:1.05rem; color:var(--accent2); margin:26px 0 8px;
+    text-transform:uppercase; letter-spacing:.04em; font-size:.85rem;
+  }
+  .analogy{
+    background:var(--panel2); border-left:4px solid var(--accent2);
+    padding:14px 18px; border-radius:6px; margin:10px 0; font-style:italic; color:#d5d9e3;
+  }
+  .warn{
+    background:#2a2013; border-left:4px solid var(--warn); padding:12px 18px;
+    border-radius:6px; margin:10px 0; color:#f0d9ad;
+  }
+  pre{
+    background:var(--code-bg); border:1px solid var(--border); border-radius:8px;
+    padding:16px 18px; overflow-x:auto; font-size:.86rem; line-height:1.55;
+  }
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;}
+  p code, li code{background:#232838; padding:1px 6px; border-radius:4px; font-size:.88em;}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:.9rem;}
+  th,td{border:1px solid var(--border); padding:8px 12px; text-align:left; vertical-align:top;}
+  th{background:var(--panel2); color:var(--accent2);}
+  .flow{
+    background:var(--code-bg); border:1px dashed var(--border); border-radius:8px;
+    padding:16px 20px; font-family:monospace; font-size:.85rem; white-space:pre; overflow-x:auto;
+    color:#b9c4e0;
+  }
+  .lineexp{margin:0 0 22px;}
+  .lineexp .line{
+    background:var(--code-bg); border-radius:6px; padding:8px 12px; margin-bottom:4px;
+    font-family:monospace; font-size:.85rem; color:#dfe4ee;
+  }
+  .lineexp .explain{padding:2px 12px 14px 22px; color:var(--muted); font-size:.92rem;}
+  .badge{
+    display:inline-block; background:var(--accent); color:#0f1117; font-weight:700;
+    font-size:.72rem; padding:2px 10px; border-radius:20px; margin-right:8px; vertical-align:middle;
+  }
+  .checkpoint{
+    background:linear-gradient(135deg,#1b2436,#141826); border:1px solid var(--accent);
+    border-radius:10px; padding:20px 24px; margin:24px 0 30px;
+  }
+  .checkpoint h4{margin-top:0; color:var(--accent);}
+  .practice{
+    background:#161f16; border:1px solid #3a5a3a; border-radius:8px;
+    padding:14px 18px; color:#c9e6c9; margin-top:10px;
+  }
+  footer{text-align:center; color:var(--muted); font-size:.85rem; padding:40px 0 10px;}
+  a{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
 
+<header class="hero">
+  <h1>MERN E-Commerce Store</h1>
+  <p>Repository: <a href="https://github.com/HuXn-WebDev/MERN-E-Commerce-Store" target="_blank">HuXn-WebDev/MERN-E-Commerce-Store</a><br>
+  A ground-up teardown so you can eventually close this repo and rebuild it yourself.</p>
+</header>
+
+<nav class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#m0">Module 0 — Project Map & Roadmap</a></li>
+    <li><a href="#m1">Module 1 — Backend Skeleton (Express + MongoDB)</a></li>
+    <li><a href="#m2">Module 2 — The User Model & Password Hashing</a></li>
+    <li><a href="#m3">Module 3 — Authentication (JWT, Cookies, Middleware)</a></li>
+    <li><a href="#m4">Module 4 — Login Flow Traced End-to-End</a></li>
+    <li><a href="#m5">Module 5 — Category, Product & Order Models</a></li>
+    <li><a href="#m6">Module 6 — Routes → Middleware → Controllers Pattern</a></li>
+    <li><a href="#m7">Module 7 — Error Handling (asyncHandler)</a></li>
+    <li><a href="#m8">Module 8 — Frontend Architecture (React + Redux Toolkit)</a></li>
+    <li><a href="#m9">Module 9 — RTK Query: Talking to the Backend</a></li>
+    <li><a href="#m10">Module 10 — Environment Variables</a></li>
+    <li><a href="#m11">Module 11 — Rebuild Roadmap (12 Phases)</a></li>
+    <li><a href="#m12">Module 12 — Final Reconstruction Test</a></li>
+  </ol>
+</nav>
+
+<!-- MODULE 0 -->
+<section class="module" id="m0">
+  <h2>Module 0 — Project Map & Roadmap</h2>
+
+  <h3>1. What is this project?</h3>
+  <p><strong>Simple:</strong> It's an online store — customers browse products, add to cart, pay, and track orders. An admin can manage products, categories, users, and orders.</p>
+  <p><strong>Technical:</strong> A MERN stack app (MongoDB, Express, React, Node) split into a <code>backend/</code> REST API and a <code>frontend/</code> React SPA, connected via HTTP, using JWT stored in an HTTP-only cookie for authentication, Multer for image uploads, and PayPal for payments.</p>
+  <div class="analogy">Think of a restaurant. <strong>Frontend</strong> is the dining room and menu — what the customer sees and interacts with. <strong>Backend</strong> is the kitchen — it receives orders (requests), prepares them (business logic), and sends food back (responses). <strong>MongoDB</strong> is the pantry/storeroom where all ingredients (data) live. A <strong>JWT cookie</strong> is like a wristband from a members-only lounge — once you have it, the kitchen knows who you are without asking for ID every single time.</div>
+
+  <h3>2. Architecture</h3>
+  <div class="flow">USER (browser)
+   │
+   ▼
+FRONTEND — React + Vite (port 5173)
+   │  Redux Toolkit Query sends fetch() calls
+   ▼
+BACKEND — Express (port 5000)
+   │
+   ▼
+ROUTES  →  MIDDLEWARE (auth check)  →  CONTROLLERS (logic)
+   │
+   ▼
+MONGOOSE MODELS
+   │
+   ▼
+MONGODB  (mongodb://127.0.0.1:27017/huxnStore)
+
+   also →  PAYPAL API  (checkout only)</div>
+
+  <h3>3. Folder structure</h3>
+  <div class="flow">MERN-E-Commerce-Store/
+├── package.json          → root scripts (runs frontend+backend together)
+├── example-env.env       → template for your real .env file
+├── backend/
+│   ├── index.js          → app entry point — wires everything together
+│   ├── config/db.js      → connects to MongoDB
+│   ├── models/           → 4 Mongoose schemas: user, product, category, order
+│   ├── routes/           → 5 route files — map URLs to controller functions
+│   ├── controllers/      → the actual business logic per route
+│   ├── middlewares/      → authenticate, authorizeAdmin, asyncHandler, checkId
+│   └── utils/createToken.js → builds JWT + sets it as a cookie
+└── frontend/
+    └── src/
+        ├── pages/        → Auth, Admin, Products, Orders, User screens
+        ├── components/   → reusable UI pieces
+        ├── redux/        → store + RTK Query API slices + feature slices
+        └── Utils/        → small helper functions</div>
+  <p>Why this shape? <strong>Separation of concerns.</strong> Routes only know "which URL maps to which function." Controllers only know "what should happen." Models only know "what the data looks like." If you remove <code>middlewares/</code>, nothing enforces login — anyone could hit admin routes. If you remove <code>models/</code>, Mongoose has no idea what a "Product" is supposed to look like, and bad data could enter the database freely.</p>
+
+  <h3>4. Tech stack — what and why</h3>
+  <table>
+    <tr><th>Technology</th><th>What it is</th><th>Why used here</th></tr>
+    <tr><td>Express</td><td>Minimal Node.js web framework</td><td>Handles HTTP routing and middleware with very little boilerplate</td></tr>
+    <tr><td>Mongoose</td><td>Object modeling library for MongoDB</td><td>Lets you define schemas (shape of data) and validate before saving</td></tr>
+    <tr><td>MongoDB</td><td>NoSQL document database</td><td>Flexible schema is convenient for products with varying fields (e.g. nested reviews array)</td></tr>
+    <tr><td>JWT (jsonwebtoken)</td><td>Signed token proving identity</td><td>Stateless auth — server doesn't need to store sessions in memory</td></tr>
+    <tr><td>bcryptjs</td><td>Password hashing library</td><td>Never store plain-text passwords — hashing makes stolen data useless without the salt</td></tr>
+    <tr><td>cookie-parser</td><td>Reads cookies from incoming requests</td><td>Needed so <code>req.cookies.jwt</code> works</td></tr>
+    <tr><td>Multer</td><td>Middleware for handling file uploads</td><td>Product images need to be received as multipart form-data</td></tr>
+    <tr><td>React + Vite</td><td>UI library + fast dev bundler</td><td>Component-based UI, instant hot-reload during development</td></tr>
+    <tr><td>Redux Toolkit + RTK Query</td><td>Global state + data-fetching layer</td><td>Centralizes cart/auth state and auto-handles API caching/loading/error states</td></tr>
+    <tr><td>Tailwind CSS</td><td>Utility-first CSS framework</td><td>Fast styling without writing custom CSS files per component</td></tr>
+    <tr><td>PayPal SDK</td><td>Payment processing</td><td>Handles the checkout/payment step without building payment infra yourself</td></tr>
+  </table>
+
+  <h3>5. Prerequisites</h3>
+  <div class="flow">JavaScript (async/await, destructuring, arrow functions)
+        ↓
+Node.js & npm
+        ↓
+HTTP basics (GET/POST/PUT/DELETE, status codes)
+        ↓
+Express (routes, middleware, req/res)
+        ↓
+MongoDB + Mongoose (documents, schemas, CRUD)
+        ↓
+JWT & cookies (what "being logged in" technically means)
+        ↓
+React (components, props, state, hooks)
+        ↓
+Redux Toolkit + RTK Query</div>
+
+  <h3>Complexity level</h3>
+  <p><span class="badge">Intermediate</span> The individual pieces (Express routes, Mongoose schemas) are very learnable. The jump is in wiring many pieces together: auth cookies + RTK Query cache + protected routes + PayPal all interacting.</p>
+</section>
+
+<!-- MODULE 1 -->
+<section class="module" id="m1">
+  <h2>Module 1 — Backend Skeleton (Express + MongoDB)</h2>
+
+  <h3>1. What are we building?</h3>
+  <p>The entry point of the whole backend: a file that starts a web server, connects to the database, and tells Express which URL prefixes go to which route files.</p>
+
+  <h3>2. Why do we need it?</h3>
+  <p>Every Node backend needs one place where the server actually "turns on." This is that place — <code>backend/index.js</code>.</p>
+
+  <div class="analogy">This file is the reception desk of an office building. It doesn't do the actual work, but it directs every visitor (HTTP request) to the correct department (route file) based on which door (URL prefix) they walked through.</div>
+
+  <h3>3. The code</h3>
+  <pre><code>// packages
+import path from "path";
+import express from "express";
+import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
+
+// Utiles
+import connectDB from "./config/db.js";
+import userRoutes from "./routes/userRoutes.js";
+import categoryRoutes from "./routes/categoryRoutes.js";
+import productRoutes from "./routes/productRoutes.js";
+import uploadRoutes from "./routes/uploadRoutes.js";
+import orderRoutes from "./routes/orderRoutes.js";
+
+dotenv.config();
+const port = process.env.PORT || 5000;
+
+connectDB();
+
+const app = express();
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+
+app.use("/api/users", userRoutes);
+app.use("/api/category", categoryRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/upload", uploadRoutes);
+app.use("/api/orders", orderRoutes);
+
+app.get("/api/config/paypal", (req, res) => {
+  res.send({ clientId: process.env.PAYPAL_CLIENT_ID });
+});
+
+const __dirname = path.resolve();
+app.use("/uploads", express.static(path.join(__dirname + "/uploads")));
+
+app.listen(port, () => console.log(`Server running on port: ${port}`));</code></pre>
+
+  <h3>4. Line-by-line</h3>
+  <div class="lineexp">
+    <div class="line">import express from "express";</div>
+    <div class="explain">Brings in the Express toolbox and stores it in a variable called <code>express</code>. This gives us functions like <code>express()</code> to create an app, and <code>express.json()</code> as middleware.</div>
+
+    <div class="line">dotenv.config();</div>
+    <div class="explain">Reads the <code>.env</code> file in the project root and loads each line (like <code>PORT=5000</code>) into <code>process.env</code>, Node's global place for environment variables. Without this line, <code>process.env.MONGO_URI</code> would be <code>undefined</code>.</div>
+
+    <div class="line">connectDB();</div>
+    <div class="explain">Calls the function from <code>config/db.js</code> that opens a connection to MongoDB. This runs once, right when the server boots up.</div>
+
+    <div class="line">const app = express();</div>
+    <div class="explain">Creates the actual Express application object. Every route and middleware gets attached to this <code>app</code> variable.</div>
+
+    <div class="line">app.use(express.json());</div>
+    <div class="explain"><code>app.use()</code> registers "middleware" — a function that runs on every incoming request before it reaches your route handlers. <code>express.json()</code> specifically looks at the request body, and if it's JSON, parses it into a normal JavaScript object at <code>req.body</code>. Without this, <code>req.body</code> would be <code>undefined</code> and every POST/PUT route reading <code>req.body.email</code> would break.</div>
+
+    <div class="line">app.use(cookieParser());</div>
+    <div class="explain">Parses the <code>Cookie</code> header sent by the browser into a JS object at <code>req.cookies</code>. This is what lets <code>authMiddleware.js</code> later read <code>req.cookies.jwt</code>.</div>
+
+    <div class="line">app.use("/api/users", userRoutes);</div>
+    <div class="explain">Any request whose URL starts with <code>/api/users</code> gets handed off to the router defined in <code>userRoutes.js</code>. This is how the app stays modular — each feature area owns its own route file instead of one giant file with hundreds of routes.</div>
+
+    <div class="line">app.listen(port, () =&gt; console.log(...));</div>
+    <div class="explain">Starts the actual HTTP server listening on the given port. The callback just logs a confirmation message once the server is up.</div>
+  </div>
+
+  <h3>5. What happens when it runs?</h3>
+  <p>Node executes this file top-to-bottom: env vars load → MongoDB connection attempt starts → Express app is created → middleware and routes are registered in order → the server starts listening. From this point, any HTTP request to <code>localhost:5000/api/...</code> gets routed automatically.</p>
+
+  <h3>6. Common mistakes</h3>
+  <ul>
+    <li>Forgetting <code>dotenv.config()</code> before using <code>process.env</code> → variables come back <code>undefined</code>.</li>
+    <li>Registering routes <em>before</em> <code>express.json()</code> middleware → <code>req.body</code> will be empty in your controllers.</li>
+    <li>Wrong <code>MONGO_URI</code> in <code>.env</code> → <code>connectDB()</code> throws and <code>process.exit(1)</code> kills the server immediately.</li>
+  </ul>
+
+  <h3>7. Test it</h3>
+  <ol>
+    <li>Run MongoDB locally (or have a valid Atlas URI).</li>
+    <li>Create <code>.env</code> from <code>example-env.env</code>.</li>
+    <li>Run <code>npm run backend</code> from the root.</li>
+    <li>You should see <code>Successfully connnected to mongoDB 👍</code> then <code>Server running on port: 5000</code> in the terminal.</li>
+  </ol>
+
+  <div class="checkpoint">
+    <h4>Checkpoint</h4>
+    <p><strong>Files touched:</strong> <code>backend/index.js</code>, <code>backend/config/db.js</code><br>
+    <strong>Concepts:</strong> Express app creation, middleware ordering, environment variables, mounting routers.</p>
+    <div class="practice"><strong>Mini practice:</strong> If you moved <code>app.use(cookieParser())</code> to <em>after</em> the routes, what would break, and why?</div>
+  </div>
+</section>
+
+<!-- MODULE 2 -->
+<section class="module" id="m2">
+  <h2>Module 2 — The User Model & Password Hashing</h2>
+
+  <h3>1 &amp; 2. What and why</h3>
+  <p>A Mongoose <strong>schema</strong> is a blueprint describing what fields a document in a MongoDB collection must have, their types, and validation rules. The <code>User</code> model defines what a "user" looks like in the database.</p>
+
+  <h3>3. The code</h3>
+  <pre><code>import mongoose from "mongoose";
+
+const userSchema = mongoose.Schema(
+  {
+    username: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    password: { type: String, required: true },
+    isAdmin: { type: Boolean, required: true, default: false },
+  },
+  { timestamps: true }
+);
+
+const User = mongoose.model("User", userSchema);
+export default User;</code></pre>
+
+  <h3>4. Line-by-line</h3>
+  <div class="lineexp">
+    <div class="line">email: { type: String, required: true, unique: true }</div>
+    <div class="explain">Declares that <code>email</code> must be a string, must be present on every document, and MongoDB will enforce that no two users share the same email (via a unique index).</div>
+
+    <div class="line">isAdmin: { type: Boolean, required: true, default: false }</div>
+    <div class="explain">A true/false flag. <code>default: false</code> means if you don't explicitly set it when creating a user, Mongoose fills it in automatically — so every new signup is a regular customer unless changed manually (e.g. directly in the database) to an admin.</div>
+
+    <div class="line">{ timestamps: true }</div>
+    <div class="explain">A second argument to <code>mongoose.Schema</code> — tells Mongoose to automatically add and maintain <code>createdAt</code> and <code>updatedAt</code> fields on every document.</div>
+
+    <div class="line">mongoose.model("User", userSchema)</div>
+    <div class="explain">Registers the schema as a usable model named <code>"User"</code>. Mongoose will look for (or create) a MongoDB collection called <code>users</code> (lowercased, pluralized) and give you methods like <code>User.find()</code>, <code>User.findById()</code>, <code>new User(...)</code>.</div>
+  </div>
+
+  <h3>5. Why hash passwords? (from userController.js, createUser)</h3>
+  <pre><code>const salt = await bcrypt.genSalt(10);
+const hashedPassword = await bcrypt.hash(password, salt);
+const newUser = new User({ username, email, password: hashedPassword });</code></pre>
+  <p>The database never stores the actual password. <code>bcrypt.genSalt(10)</code> generates random "noise" (10 = cost factor / rounds), and <code>bcrypt.hash()</code> mixes it with the password to produce a one-way scrambled string. Even if the database is ever leaked, attackers can't reverse it back into the real password.</p>
+  <div class="warn">Required for functionality vs. nice-to-have: hashing is <strong>required</strong> — storing plain-text passwords is a serious security failure, not a style choice.</div>
+
+  <h3>6. Common mistakes</h3>
+  <ul>
+    <li>Forgetting <code>await</code> on <code>bcrypt.hash()</code> — you'd save a Promise object instead of a string.</li>
+    <li>Comparing passwords with <code>===</code> instead of <code>bcrypt.compare()</code> — hashed passwords can never be compared directly.</li>
+  </ul>
+
+  <div class="checkpoint">
+    <h4>Checkpoint</h4>
+    <p><strong>Files:</strong> <code>backend/models/userModel.js</code><br><strong>Concepts:</strong> Mongoose schemas, validation, defaults, timestamps, password hashing.</p>
+    <div class="practice"><strong>Mini practice:</strong> Why is <code>unique: true</code> on <code>email</code> not enough on its own to prevent duplicate signups under high traffic? (Hint: look at the <code>userExists</code> check in the controller and think about two requests arriving at the same millisecond.)</div>
+  </div>
+</section>
+
+<!-- MODULE 3 -->
+<section class="module" id="m3">
+  <h2>Module 3 — Authentication (JWT, Cookies, Middleware)</h2>
+
+  <h3>1. What are we building?</h3>
+  <p>A way for the server to know "who is making this request" on every subsequent call, without asking for a password every time.</p>
+
+  <h3>2. Concepts from zero</h3>
+  <ul>
+    <li><strong>Authentication</strong> = proving who you are (logging in).</li>
+    <li><strong>Authorization</strong> = deciding what you're allowed to do once known (e.g. only admins can delete products).</li>
+    <li><strong>JWT (JSON Web Token)</strong> = a signed string containing some data (here, just the user's ID) that the server can verify wasn't tampered with, without needing to look anything up — the signature itself proves authenticity.</li>
+    <li><strong>HTTP-only cookie</strong> = a cookie the browser stores automatically and sends with every request, but JavaScript running in the browser cannot read it — this protects the token from being stolen via malicious scripts (XSS).</li>
+  </ul>
+
+  <h3>3. Token creation — utils/createToken.js</h3>
+  <pre><code>import jwt from "jsonwebtoken";
+
+const generateToken = (res, userId) => {
+  const token = jwt.sign({ userId }, process.env.JWT_SECRET, {
+    expiresIn: "30d",
+  });
+
+  res.cookie("jwt", token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV !== "development",
+    sameSite: "strict",
+    maxAge: 30 * 24 * 60 * 60 * 1000,
+  });
+
+  return token;
+};
+
+export default generateToken;</code></pre>
+  <div class="lineexp">
+    <div class="line">jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: "30d" })</div>
+    <div class="explain">Creates a token that encodes <code>{ userId }</code>, signed with a secret key only the server knows. <code>expiresIn: "30d"</code> means the token becomes invalid automatically after 30 days — limiting damage if it's ever stolen.</div>
+
+    <div class="line">res.cookie("jwt", token, { httpOnly: true, ... })</div>
+    <div class="explain">Attaches a <code>Set-Cookie</code> header to the response so the browser stores this token as a cookie named <code>jwt</code>. <code>httpOnly: true</code> blocks JS access to it. <code>secure</code> means it's only sent over HTTPS in production. <code>sameSite: "strict"</code> stops the cookie from being sent on cross-site requests, reducing CSRF risk.</div>
+  </div>
+
+  <h3>4. Verifying it — middlewares/authMiddleware.js</h3>
+  <pre><code>const authenticate = asyncHandler(async (req, res, next) => {
+  let token;
+  token = req.cookies.jwt;
+
+  if (token) {
+    try {
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      req.user = await User.findById(decoded.userId).select("-password");
+      next();
+    } catch (error) {
+      res.status(401);
+      throw new Error("Not authorized, token failed.");
+    }
+  } else {
+    res.status(401);
+    throw new Error("Not authorized, no token.");
+  }
+});
+
+const authorizeAdmin = (req, res, next) => {
+  if (req.user &amp;&amp; req.user.isAdmin) {
+    next();
+  } else {
+    res.status(401).send("Not authorized as an admin.");
+  }
+};</code></pre>
+  <div class="lineexp">
+    <div class="line">token = req.cookies.jwt;</div>
+    <div class="explain">Reads the cookie named <code>jwt</code> off the incoming request — this only works because <code>cookie-parser</code> middleware ran earlier in <code>index.js</code>.</div>
+
+    <div class="line">jwt.verify(token, process.env.JWT_SECRET)</div>
+    <div class="explain">Checks the token's signature against the secret. If someone tampered with the token, or it's expired, this throws an error — caught by the <code>catch</code> block, responding with 401 Unauthorized.</div>
+
+    <div class="line">req.user = await User.findById(decoded.userId).select("-password");</div>
+    <div class="explain">Looks up the actual user document from the database using the ID stored in the token, then attaches it to <code>req.user</code> so every later route handler in this request can access <code>req.user._id</code>, <code>req.user.isAdmin</code>, etc. <code>.select("-password")</code> excludes the hashed password from the result — never send that back, even internally.</div>
+
+    <div class="line">next();</div>
+    <div class="explain">Passes control to the next middleware or the actual route handler. Without calling <code>next()</code>, the request would hang forever.</div>
+
+    <div class="line">authorizeAdmin</div>
+    <div class="explain">A second, separate middleware that assumes <code>authenticate</code> already ran (so <code>req.user</code> exists) and additionally checks <code>isAdmin</code>. Routes chain both: <code>authenticate, authorizeAdmin, someController</code>.</div>
+  </div>
+
+  <div class="warn">Notice: <code>authenticate</code> and <code>authorizeAdmin</code> are two separate, composable middlewares — not one giant function. This is the "separation of concerns" principle in practice: identity-check and permission-check are different questions.</div>
+
+  <h3>5. Common mistakes</h3>
+  <ul>
+    <li>Using <code>authorizeAdmin</code> without <code>authenticate</code> first → <code>req.user</code> is <code>undefined</code>, crashing the check.</li>
+    <li>Storing the JWT in <code>localStorage</code> instead of an HTTP-only cookie (a common beginner mistake) — that exposes it to XSS attacks.</li>
+  </ul>
+
+  <div class="checkpoint">
+    <h4>Checkpoint</h4>
+    <p><strong>Files:</strong> <code>utils/createToken.js</code>, <code>middlewares/authMiddleware.js</code><br><strong>Concepts:</strong> JWT signing/verifying, HTTP-only cookies, middleware chaining, authentication vs authorization.</p>
+    <div class="practice"><strong>Mini practice:</strong> A user's token is valid but they aren't an admin, and they hit a route protected by <code>authenticate, authorizeAdmin</code>. Trace exactly which middleware stops them and what status code they get.</div>
+  </div>
+</section>
+
+<!-- MODULE 4 -->
+<section class="module" id="m4">
+  <h2>Module 4 — Login Flow Traced End-to-End</h2>
+  <p>This ties Modules 1–3 together into one real user action: logging in.</p>
+
+  <div class="flow">USER types email + password, clicks "Login"
+        │
+        ▼
+FRONTEND: Login.jsx calls useLoginMutation() (RTK Query)
+        │  → POST /api/users/auth  { email, password }
+        ▼
+BACKEND ROUTE: router.post("/auth", loginUser)   [userRoutes.js]
+        │
+        ▼
+CONTROLLER: loginUser()   [userController.js]
+        │  1. User.findOne({ email })
+        │  2. bcrypt.compare(password, existingUser.password)
+        │  3. if valid → createToken(res, existingUser._id)
+        │  4. res.status(201).json({ _id, username, email, isAdmin })
+        ▼
+RESPONSE returns to frontend + Set-Cookie: jwt=...
+        │
+        ▼
+FRONTEND: dispatch(setCredentials(data))  → saved to Redux + localStorage
+        │
+        ▼
+UI re-renders: navbar shows username, protected pages become accessible</div>
+
+  <h3>Controller code (backend/controllers/userController.js)</h3>
+  <pre><code>const loginUser = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
+
+  const existingUser = await User.findOne({ email });
+
+  if (existingUser) {
+    const isPasswordValid = await bcrypt.compare(password, existingUser.password);
+
+    if (isPasswordValid) {
+      createToken(res, existingUser._id);
+
+      res.status(201).json({
+        _id: existingUser._id,
+        username: existingUser.username,
+        email: existingUser.email,
+        isAdmin: existingUser.isAdmin,
+      });
+      return;
+    }
+  }
+});</code></pre>
+  <div class="warn">Notice this controller never sends an error response if the user doesn't exist or the password is wrong — it just falls through silently. That's a real gap in the original code (the request will hang without a response in the failure case). A production-quality version should add an <code>else</code> branch that responds with <code>401</code> and a clear message.</div>
+
+  <h3>Frontend side (Redux Toolkit Query)</h3>
+  <pre><code>// redux/api/usersApiSlice.js
+login: builder.mutation({
+  query: (data) => ({
+    url: `${USERS_URL}/auth`,
+    method: "POST",
+    body: data,
+  }),
+}),</code></pre>
+  <p>This declares an endpoint. RTK Query auto-generates a React hook called <code>useLoginMutation()</code> from it. Calling that hook's returned function sends the actual POST request and gives you <code>isLoading</code>/<code>error</code>/data states for free — no manual <code>fetch</code> + <code>useState</code> boilerplate.</p>
+
+  <pre><code>// redux/features/auth/authSlice.js
+setCredentials: (state, action) => {
+  state.userInfo = action.payload;
+  localStorage.setItem("userInfo", JSON.stringify(action.payload));
+  ...
+},</code></pre>
+  <p>After a successful login response, the frontend dispatches this action to store the returned user object both in Redux state (for instant reactive UI updates) and in <code>localStorage</code> (so the "logged in" UI persists across page refreshes — since a fresh page load loses in-memory Redux state, but the cookie and localStorage survive).</p>
+
+  <div class="checkpoint">
+    <h4>Checkpoint</h4>
+    <p><strong>Concepts:</strong> The complete request lifecycle from click to UI update, why both a cookie (server-verifiable) and localStorage (client-side UI convenience) are used.</p>
+    <div class="practice"><strong>Mini practice (debugging scenario):</strong> "The login button works, the network tab shows a 201 response, but the navbar still shows 'Login' instead of the username." Where would you investigate first, and why?</div>
+  </div>
+</section>
+
+<!-- MODULE 5 -->
+<section class="module" id="m5">
+  <h2>Module 5 — Category, Product &amp; Order Models</h2>
+
+  <h3>Category</h3>
+  <pre><code>const categorySchema = new mongoose.Schema({
+  name: { type: String, trim: true, required: true, maxLength: 32, unique: true },
+});</code></pre>
+  <table>
+    <tr><th>Field</th><th>Purpose</th></tr>
+    <tr><td>name</td><td>The category label (e.g. "Electronics"). <code>trim</code> strips accidental whitespace; <code>maxLength</code> keeps labels short and consistent.</td></tr>
+  </table>
+
+  <h3>Product</h3>
+  <pre><code>const productSchema = mongoose.Schema({
+  name: { type: String, required: true },
+  image: { type: String, required: true },
+  brand: { type: String, required: true },
+  quantity: { type: Number, required: true },
+  category: { type: ObjectId, ref: "Category", required: true },
+  description: { type: String, required: true },
+  reviews: [reviewSchema],
+  rating: { type: Number, required: true, default: 0 },
+  numReviews: { type: Number, required: true, default: 0 },
+  price: { type: Number, required: true, default: 0 },
+  countInStock: { type: Number, required: true, default: 0 },
+}, { timestamps: true });</code></pre>
+  <p><code>category: { type: ObjectId, ref: "Category" }</code> is a <strong>relationship</strong> — instead of duplicating the category name inside every product, we store a reference (the category document's ID). Mongoose can then <code>.populate("category")</code> to fetch the full category object when needed. This is the NoSQL equivalent of a foreign key.</p>
+  <p><code>reviews: [reviewSchema]</code> is an <strong>embedded array</strong> of a sub-schema — each product carries its own reviews directly inside its document, rather than a separate "reviews" collection. Good for read performance (one query gets everything); trade-off is a single product document can grow large with many reviews.</p>
+
+  <h3>Order</h3>
+  <p>The order model is the most complex — it embeds <code>orderItems</code> (snapshot of what was bought, at what price, referencing the product), <code>shippingAddress</code>, <code>paymentMethod</code>/<code>paymentResult</code>, computed price fields (<code>itemsPrice</code>, <code>taxPrice</code>, <code>shippingPrice</code>, <code>totalPrice</code>), and status flags (<code>isPaid</code>, <code>paidAt</code>, <code>isDelivered</code>, <code>deliveredAt</code>).</p>
+  <div class="analogy">Why snapshot the price and name inside <code>orderItems</code> instead of just referencing the product? Because if the product's price changes next week, past orders must still show what the customer actually paid at the time — orders are historical records, not live links.</div>
+
+  <table>
+    <tr><th>Model</th><th>Who creates</th><th>Who reads</th><th>Who updates</th></tr>
+    <tr><td>User</td><td>Signup (public) or admin</td><td>Self, or admin (all users)</td><td>Self (profile), admin (any user)</td></tr>
+    <tr><td>Category</td><td>Admin</td><td>Everyone (product filters)</td><td>Admin</td></tr>
+    <tr><td>Product</td><td>Admin</td><td>Everyone</td><td>Admin (details), customers (reviews sub-array)</td></tr>
+    <tr><td>Order</td><td>Logged-in customer (checkout)</td><td>Owning customer, admin (all orders)</td><td>System/PayPal callback (isPaid), admin (isDelivered)</td></tr>
+  </table>
+
+  <div class="checkpoint">
+    <h4>Checkpoint</h4>
+    <div class="practice"><strong>Mini practice:</strong> Why does <code>orderItems</code> store its own <code>price</code> field instead of always looking up the live product price?</div>
+  </div>
+</section>
+
+<!-- MODULE 6 -->
+<section class="module" id="m6">
+  <h2>Module 6 — Routes → Middleware → Controllers Pattern</h2>
+  <pre><code>// backend/routes/userRoutes.js
+router.route("/").post(createUser).get(authenticate, authorizeAdmin, getAllUsers);
+router.post("/auth", loginUser);
+router.post("/logout", logoutCurrentUser);
+router.route("/profile").get(authenticate, getCurrentUserProfile).put(authenticate, updateCurrentUserProfile);
+router.route("/:id")
+  .delete(authenticate, authorizeAdmin, deleteUserById)
+  .get(authenticate, authorizeAdmin, getUserById)
+  .put(authenticate, authorizeAdmin, updateUserById);</code></pre>
+  <div class="lineexp">
+    <div class="line">router.route("/").post(createUser).get(authenticate, authorizeAdmin, getAllUsers)</div>
+    <div class="explain"><code>router.route("/")</code> groups multiple HTTP methods for the same URL. <code>POST /api/users/</code> is public (anyone can sign up), but <code>GET /api/users/</code> requires both <code>authenticate</code> (must be logged in) <em>and</em> <code>authorizeAdmin</code> (must be an admin) before <code>getAllUsers</code> ever runs. Express runs these functions left-to-right — if <code>authenticate</code> calls <code>next()</code>, control passes to <code>authorizeAdmin</code>; if that also calls <code>next()</code>, only then does <code>getAllUsers</code> execute.</div>
+  </div>
+  <p>This is the pattern repeated across every route file in the project: <strong>Route decides the URL/method → Middleware guards it → Controller does the actual work.</strong> This keeps controllers focused purely on business logic, never on "is this person allowed to do this" — that's the middleware's job.</p>
+
+  <div class="flow">BUTTON CLICK (frontend)
+   ↓
+HTTP REQUEST (fetch/RTK Query)
+   ↓
+EXPRESS ROUTE MATCH  (method + URL)
+   ↓
+MIDDLEWARE CHAIN  (auth checks, in order)
+   ↓
+CONTROLLER  (reads req.body/req.params, talks to Mongoose)
+   ↓
+DATABASE OPERATION
+   ↓
+res.json(...)  → RESPONSE
+   ↓
+FRONTEND updates state → UI re-renders</div>
+
+  <div class="checkpoint">
+    <div class="practice"><strong>Mini practice:</strong> Why put <code>authenticate</code> before <code>authorizeAdmin</code> and never the other way around?</div>
+  </div>
+</section>
+
+<!-- MODULE 7 -->
+<section class="module" id="m7">
+  <h2>Module 7 — Error Handling (asyncHandler)</h2>
+  <pre><code>const asyncHandler = (fn) => (req, res, next) => {
+  Promise.resolve(fn(req, res, next)).catch((error) => {
+    res.status(500).json({ message: error.message });
+  });
+};
+export default asyncHandler;</code></pre>
+  <div class="lineexp">
+    <div class="line">const asyncHandler = (fn) => (req, res, next) =&gt; { ... }</div>
+    <div class="explain">This is a <strong>higher-order function</strong> — a function that takes a function (<code>fn</code>, your controller) and returns a new function. Every controller in this project is wrapped like <code>asyncHandler(async (req, res) =&gt; {...})</code>.</div>
+
+    <div class="line">Promise.resolve(fn(req, res, next)).catch((error) =&gt; {...})</div>
+    <div class="explain">Normally in Express, if an <code>async</code> route handler throws an error inside an <code>await</code>, Express does NOT automatically catch it — the request just hangs or crashes the process. Wrapping the controller in <code>Promise.resolve(...).catch(...)</code> guarantees any rejected promise (thrown error) is caught here and turned into a proper <code>500</code> JSON response instead of crashing the server.</div>
+  </div>
+  <div class="analogy">Think of it as a safety net under every trapeze act (controller). Without it, one dropped ball (unhandled error) brings the whole show to a halt. With it, a dropped ball is caught safely and the audience just sees "something went wrong" instead of the tent collapsing.</div>
+
+  <h3>What can go wrong at each stage?</h3>
+  <div class="flow">Invalid input (missing field)      → caught inside controller's own if-check → custom 400
+DB connection lost                  → thrown error → caught by asyncHandler → 500
+Invalid ObjectId in URL (:id)       → handled separately by checkId.js middleware
+Unauthorized / no token             → thrown inside authMiddleware → caught → 401
+Duplicate email on signup           → checked manually before insert → 400</div>
+
+  <div class="checkpoint">
+    <div class="practice"><strong>Mini practice:</strong> If you forgot to wrap a controller in <code>asyncHandler</code> and it threw an error inside an <code>await</code>, what would the user's browser actually see?</div>
+  </div>
+</section>
+
+<!-- MODULE 8 -->
+<section class="module" id="m8">
+  <h2>Module 8 — Frontend Architecture (React + Redux Toolkit)</h2>
+  <div class="flow">frontend/src/
+├── pages/       → Auth/ (Login, Register), Admin/ (dashboard screens),
+│                  Products/, Orders/, User/ (profile)
+├── components/  → Navbar, ProductCard, Loader, Message, etc. — reused across pages
+├── redux/
+│   ├── store.js         → combines all slices into one global store
+│   ├── api/apiSlice.js  → base RTK Query configuration (shared baseURL)
+│   ├── api/*ApiSlice.js → one file per resource (users, products, orders, category)
+│   └── features/        → plain Redux slices for local UI state (cart, auth, favorites)
+└── Utils/       → small helper functions (e.g. price calculations)</div>
+  <p>Two different kinds of Redux state live side by side here: <strong>RTK Query</strong> (<code>redux/api/</code>) manages server data — it automatically handles caching, loading, and refetching whenever data from the backend is needed. <strong>Regular slices</strong> (<code>redux/features/</code>) manage purely client-side state that doesn't come from the server, like which items are in the cart or who is currently logged in.</p>
+
+  <div class="analogy">RTK Query is like a smart waiter who remembers your last order and doesn't bother the kitchen again unless something changed. Regular Redux slices are like a personal notebook you keep at your table — things only you need to track (cart items) that the kitchen doesn't need to know about until checkout.</div>
+
+  <div class="checkpoint">
+    <div class="practice"><strong>Mini practice:</strong> Why does <code>cartSlice</code> belong in a plain slice instead of RTK Query, while <code>productApiSlice</code> belongs in RTK Query?</div>
+  </div>
+</section>
+
+<!-- MODULE 9 -->
+<section class="module" id="m9">
+  <h2>Module 9 — RTK Query: Talking to the Backend</h2>
+  <pre><code>// redux/api/apiSlice.js
+const baseQuery = fetchBaseQuery({ baseUrl: BASE_URL });
+
+export const apiSlice = createApi({
+  baseQuery,
+  tagTypes: ["Product", "Order", "User", "Category"],
+  endpoints: () => ({}),
+});</code></pre>
+  <div class="lineexp">
+    <div class="line">fetchBaseQuery({ baseUrl: BASE_URL })</div>
+    <div class="explain">A pre-built wrapper around the browser's <code>fetch</code> that automatically prepends the backend's base URL to every request path you give it.</div>
+
+    <div class="line">tagTypes: ["Product", "Order", "User", "Category"]</div>
+    <div class="explain">Labels used for automatic cache invalidation. When a mutation (e.g. creating a product) declares it <code>invalidatesTags: ["Product"]</code>, RTK Query automatically refetches any active query tagged <code>"Product"</code> — so your product list updates itself without manual refresh logic.</div>
+
+    <div class="line">endpoints: () =&gt; ({})</div>
+    <div class="explain">Starts with zero endpoints. Each resource file (<code>usersApiSlice.js</code>, <code>productApiSlice.js</code>...) calls <code>apiSlice.injectEndpoints({...})</code> to add its own routes into this shared base — keeping one shared cache/config but organized code per feature.</div>
+  </div>
+
+  <pre><code>// redux/api/usersApiSlice.js
+export const userApiSlice = apiSlice.injectEndpoints({
+  endpoints: (builder) => ({
+    login: builder.mutation({
+      query: (data) => ({ url: `${USERS_URL}/auth`, method: "POST", body: data }),
+    }),
+    getUsers: builder.query({
+      query: () => ({ url: USERS_URL }),
+      providesTags: ["User"],
+      keepUnusedDataFor: 5,
+    }),
+  }),
+});</code></pre>
+  <div class="lineexp">
+    <div class="line">builder.mutation({...}) vs builder.query({...})</div>
+    <div class="explain"><strong>Queries</strong> are for reading data (GET-like, auto-cached, auto-refetched). <strong>Mutations</strong> are for changing data (POST/PUT/DELETE) — they don't cache their own result the same way, but can invalidate query caches.</div>
+
+    <div class="line">providesTags: ["User"], keepUnusedDataFor: 5</div>
+    <div class="explain">This query's result is tagged <code>"User"</code> — so any mutation that invalidates <code>"User"</code> triggers this to refetch. <code>keepUnusedDataFor: 5</code> keeps the cached result alive for 5 seconds after the last component using it unmounts, before garbage-collecting it.</div>
+  </div>
+
+  <p>Each resource file also auto-generates React hooks: <code>useLoginMutation()</code>, <code>useGetUsersQuery()</code>, etc. — imported directly into components, no manual <code>fetch</code>/<code>useEffect</code> plumbing needed.</p>
+
+  <div class="checkpoint">
+    <div class="practice"><strong>Mini practice:</strong> After an admin deletes a user, what tag would the delete mutation need to invalidate so the users list auto-updates?</div>
+  </div>
+</section>
+
+<!-- MODULE 10 -->
+<section class="module" id="m10">
+  <h2>Module 10 — Environment Variables</h2>
+  <pre><code>PORT=5000
+MONGO_URI='mongodb://127.0.0.1:27017/huxnStore'
+JWT_SECRET=abac12afsdkjladf</code></pre>
+  <table>
+    <tr><th>Variable</th><th>Purpose</th><th>Notes</th></tr>
+    <tr><td>PORT</td><td>Which port Express listens on</td><td>Falls back to 5000 if unset (see <code>index.js</code>)</td></tr>
+    <tr><td>MONGO_URI</td><td>Connection string for MongoDB</td><td>Local by default; swap for an Atlas URI in production</td></tr>
+    <tr><td>JWT_SECRET</td><td>Secret key used to sign/verify tokens</td><td><strong>Must</strong> be long, random, and never committed to git in a real deployment</td></tr>
+    <tr><td>PAYPAL_CLIENT_ID</td><td>Public PayPal client ID (referenced in code, add it yourself)</td><td>Used to serve PayPal config to the frontend via <code>/api/config/paypal</code></td></tr>
+  </table>
+  <p>Environment variables exist so secrets and environment-specific settings (dev vs. production database, different ports) never get hard-coded into source code — the same code runs anywhere just by swapping the <code>.env</code> file. <code>.env</code> should always be in <code>.gitignore</code>; only the placeholder <code>example-env.env</code> gets committed.</p>
+</section>
+
+<!-- MODULE 11 -->
+<section class="module" id="m11">
+  <h2>Module 11 — Rebuild Roadmap (12 Phases)</h2>
+  <table>
+    <tr><th>#</th><th>Phase</th><th>Goal</th></tr>
+    <tr><td>1</td><td>Project setup</td><td>Root + backend + frontend folders, npm scripts, git init</td></tr>
+    <tr><td>2</td><td>Backend foundation</td><td>Express server + MongoDB connection + <code>.env</code></td></tr>
+    <tr><td>3</td><td>User model + Auth</td><td>Signup, login, JWT cookie, hashed passwords, protected middleware</td></tr>
+    <tr><td>4</td><td>Category &amp; Product</td><td>Models + CRUD routes + image upload (Multer)</td></tr>
+    <tr><td>5</td><td>Order model</td><td>Order schema + create/read order APIs</td></tr>
+    <tr><td>6</td><td>Frontend setup</td><td>Vite + React + Tailwind + React Router skeleton</td></tr>
+    <tr><td>7</td><td>Redux Toolkit</td><td>Store + RTK Query slices connecting to backend</td></tr>
+    <tr><td>8</td><td>Auth UI</td><td>Login/Register pages, protected route wrapper</td></tr>
+    <tr><td>9</td><td>Product browsing</td><td>List, detail, search, reviews UI</td></tr>
+    <tr><td>10</td><td>Cart + Checkout</td><td>Cart slice, checkout flow, PayPal integration</td></tr>
+    <tr><td>11</td><td>Admin dashboard</td><td>Product/category/order/user management + charts</td></tr>
+    <tr><td>12</td><td>Hardening</td><td>Error handling gaps, testing, deployment</td></tr>
+  </table>
+  <p>Each phase should follow: <strong>explain what → explain why → explain how → write code → test it → checkpoint</strong> before moving to the next.</p>
+</section>
+
+<!-- MODULE 12 -->
+<section class="module" id="m12">
+  <h2>Module 12 — Final Reconstruction Test</h2>
+  <p>Before considering this project "understood," you should be able to explain out loud, without looking at the code:</p>
+  <ol>
+    <li>The overall architecture (frontend ↔ backend ↔ database ↔ PayPal)</li>
+    <li>Why routes/controllers/models/middlewares are separated</li>
+    <li>The full login flow, cookie to cookie</li>
+    <li>Why passwords are hashed and tokens are signed</li>
+    <li>How a product references a category (and why an order snapshots its prices)</li>
+    <li>How RTK Query differs from a plain Redux slice, and why both exist here</li>
+    <li>What <code>asyncHandler</code> protects against</li>
+  </ol>
+  <h3>Debugging scenarios to test yourself</h3>
+  <ul>
+    <li>"The admin dashboard shows 401 Unauthorized for a logged-in admin user." — Where do you check first?</li>
+    <li>"Product images don't display after upload." — Which three files/folders would you inspect?</li>
+    <li>"A user can see another user's order by changing the URL id." — Which controller is missing an ownership check?</li>
+  </ul>
+  <p>If you can reason through these without re-reading the source, you're ready to close the repo and rebuild it from an empty folder.</p>
+</section>
+
+<footer>Built for Anshu — MERN E-Commerce Store teardown &amp; rebuild guide.</footer>
+
+</div>
+</body>
+</html>
